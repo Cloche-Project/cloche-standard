@@ -22,6 +22,7 @@ Run: `./tests/run.sh [image-tag]` (`BUILD_METHOD=bluebuild`, builds `$RECIPE`).
 | 5. Display manager | `plasmalogin` system user exists; `plasmalogin.service` enabled in systemd presets |
 | 6. Boot-speed masks | `NetworkManager-wait-online.service` masked (symlinked to `/dev/null`) |
 | 7. plasma-discover exclusion | `plasma-discover` and `plasma-discover-notifier` both **not** installed |
+| 8. Login workaround (Plasma 6.8) | `/usr/libexec/cloche-wait-greeter` executable; `plasma-kwin_wayland.service.d/50-cloche-wait-greeter.conf` runs it |
 
 ## ⚠️ Unverified — confirm before trusting in CI
 
