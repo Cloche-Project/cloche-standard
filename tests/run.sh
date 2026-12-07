@@ -50,6 +50,12 @@ test_boot_masks_present() {
 test_discover_excluded()          { ! exec_in_image "rpm -q plasma-discover"; }
 test_discover_notifier_excluded() { ! exec_in_image "rpm -q plasma-discover-notifier"; }
 
+# --- Feature 8: uxplay starts only inside the graphical session ---
+# From default.target it grabbed the GPU before KWin and hung the login (2026-12-07).
+JUST_DIRS="/usr/share/bluebuild/justfiles /usr/share/ublue-os/just"
+test_uxplay_session_bound()  { exec_in_image "grep -rqs --include='*uxplay*' 'WantedBy=graphical-session.target' $JUST_DIRS"; }
+test_uxplay_not_default()    { ! exec_in_image "grep -rqs --include='*uxplay*' 'WantedBy=default.target' $JUST_DIRS"; }
+
 main() {
     build_image || { echo "Build failed, aborting tests."; exit 1; }
 
@@ -92,6 +98,11 @@ main() {
     echo "=== Feature 7: plasma-discover exclusion ==="
     run_check "plasma-discover excluded"          test_discover_excluded
     run_check "plasma-discover-notifier excluded" test_discover_notifier_excluded
+
+    echo ""
+    echo "=== Feature 8: uxplay bound to the graphical session ==="
+    run_check "enable-uxplay uses graphical-session.target" test_uxplay_session_bound
+    run_check "uxplay recipe no longer wants default.target" test_uxplay_not_default
 
     print_summary
 }

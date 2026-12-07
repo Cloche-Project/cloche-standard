@@ -22,6 +22,7 @@ Run: `./tests/run.sh [image-tag]` (`BUILD_METHOD=bluebuild`, builds `$RECIPE`).
 | 5. Display manager | `plasmalogin` system user exists; `plasmalogin.service` enabled in systemd presets |
 | 6. Boot-speed masks | `NetworkManager-wait-online.service` masked (symlinked to `/dev/null`) |
 | 7. plasma-discover exclusion | `plasma-discover` and `plasma-discover-notifier` both **not** installed |
+| 8. uxplay session binding | the `enable-uxplay` just recipe writes `WantedBy=graphical-session.target`, never `default.target` (from `default.target` uxplay grabbed the GPU before KWin and hung the login) |
 
 ## ⚠️ Unverified — confirm before trusting in CI
 
