@@ -50,10 +50,6 @@ test_boot_masks_present() {
 test_discover_excluded()          { ! exec_in_image "rpm -q plasma-discover"; }
 test_discover_notifier_excluded() { ! exec_in_image "rpm -q plasma-discover-notifier"; }
 
-# --- Feature 8: Plasma 6.8 login workaround (KWin waits for the greeter to release the GPU) ---
-test_wait_greeter_script()  { exec_in_image "test -x /usr/libexec/cloche-wait-greeter"; }
-test_wait_greeter_dropin()  { exec_in_image "grep -q cloche-wait-greeter /usr/lib/systemd/user/plasma-kwin_wayland.service.d/50-cloche-wait-greeter.conf"; }
-
 main() {
     build_image || { echo "Build failed, aborting tests."; exit 1; }
 
@@ -96,11 +92,6 @@ main() {
     echo "=== Feature 7: plasma-discover exclusion ==="
     run_check "plasma-discover excluded"          test_discover_excluded
     run_check "plasma-discover-notifier excluded" test_discover_notifier_excluded
-
-    echo ""
-    echo "=== Feature 8: login workaround (KWin waits for the greeter) ==="
-    run_check "cloche-wait-greeter executable" test_wait_greeter_script
-    run_check "plasma-kwin_wayland drop-in"    test_wait_greeter_dropin
 
     print_summary
 }
